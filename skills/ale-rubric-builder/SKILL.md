@@ -5,15 +5,16 @@ description: "通过专家逐轮访谈，根据任务要求、输入资料、专
 
 # ALE Rubric 访谈助手
 
-当前版本：ver0.3-release01。修改前读取 [版本记录](VERSION.md)。
+当前版本：ver0.3-release02。修改前读取 [版本记录](VERSION.md)。
 
 ## 网页宿主输出
 
-网页宿主要求结构化响应时，续聊返回 `{"reply":"本轮回复"}`。最终完成上述业务预检后，运行
-`scripts/export_json.py rubric.json response.json --review review.json --reply "Rubric 已整理，请确认。"`，原样返回生成文件，不加 Markdown 围栏。
-脚本输出 `ale-rubric-result/v1` 与原六字段数组；独立使用时仍可交付原 `rubric.json`。
+网页宿主要求结构化响应时，续聊返回 `{"reply":"本轮回复"}`。向 Workbench 交付可编辑草案时，运行
+`python <skill-dir>/scripts/export_json.py rubric.json exports/response.json --draft --reply "Rubric 草案已整理，请确认。"`，原样返回生成文件，不加 Markdown 围栏。
+已有预检记录时追加 `--review review.json`；需要严格预检通过的交付时去掉 `--draft`，此时必须提供通过检查的预检记录。
+脚本输出 `ale-rubric-result/v1` 与原六字段数组；Workbench 阶段二支持导入此文件，独立使用时仍可交付原 `rubric.json`。
 网页服务在用户导出时添加 `ale-handoff/v1`、项目/环境、UUID/talent_id、题面哈希、内容版本和 HMAC-SHA256 签名。
-不要读取签名密钥、自己生成签名、把无签名数组称为可直接导入的交接包。格式校验及签名不代表生产审核通过。
+不要读取签名密钥、自己生成签名、把无签名草案称为已验证来源的签名交接包。草案可编辑，格式校验及签名均不代表生产审核通过。
 
 与专家逐轮形成一份有任务依据、边界明确、便于实现为自动评分器的 Rubric（评分标准）。
 Evaluator 指执行这些标准的自动评分器；Judge 指借助语言或视觉模型作出判断的检查步骤。
@@ -129,6 +130,12 @@ Evaluator 指执行这些标准的自动评分器；Judge 指借助语言或视�
 3. 对语义覆盖、等价正确解法和剩余主观要求再做人工式自检。脚本只验证其声明的有限范围。
 4. 最终只交付一个完整 `rubric.json`，或在纯文本通道只输出严格 JSON 数组。
    方法记录、模型观察和预算日志留在工作缓存，不作为额外必填交付物。
+
+对接 ALE 2.0 Workbench 或本地 Agent 的导出按钮时，按
+[输出与下游接口](references/output-contract.md) 中的“Workbench 草案导出”执行
+`scripts/export_json.py --draft`，交付脚本生成的 JSON 文件。
+结构错误必须修正；质量预检未完成时说明阻塞项，仍可导出可编辑草案，不得声称已通过机审。
+不要等待评分器研发完成才交付草案，也不要生成或索取 Workbench 签名密钥。
 
 预算超限或证据缺口不妨碍交付有用的草案，但须在交付前的对话中明确状态与受影响条目；
 不得称为“已通过生产验收”。本助手不运行 Evaluator 得分校准，也不承诺分数落入预期区间。

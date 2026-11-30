@@ -81,6 +81,28 @@ code、judge、agent、mixed 或 unknown；含义见 [判据收敛](judging.md)�
 
 ## 部署与调用
 
+### Workbench 草案导出
+
+`rubric.json` 是六字段条目数组；`ale-rubric-result/v1` 是其带版本的传输外壳。
+ALE 2.0 Workbench 阶段二接受两种格式作为可编辑的外部草案。
+原有 `ale-handoff/v1` 则是网页宿主签名的交接包，两者不能混用。
+本地 Agent 不需要签名密钥；不得伪造 signature 或把外部草案描述为已签名。
+
+完成条目整理后执行：
+
+```text
+python <skill-dir>/scripts/export_json.py <work-dir>/rubric.json <work-dir>/exports/rubric-v1.json --reply "已整理 Rubric 草案" --draft --review <work-dir>/review.json
+```
+
+没有 review.json 时可省略 `--review`。脚本仍严格校验每个条目的六字段、编号唯一性、
+类型和大小；预检的 BLOCKED/FAIL 会输出到标准错误，必须向专家如实说明，不能编造依据以绕过。
+`--draft` 只允许把结构有效的草案交给阶段二继续编辑，不代表质量、判法或预算已经通过。
+Workbench 不自动提交草案，仍由专家编辑、评分并提交后运行机审。
+不带 `--draft` 时保留严格模式，只有 PASS_DRAFT 才允许导出。
+
+输出目录会自动创建。相同文件重复导出幂等成功；若已存在文件内容不同，请使用新版本文件名，
+不会覆盖旧导出、rubric.json 或 review.json。导出给专家的是完整文件内容，不含 Markdown 围栏。
+
 完整部署本 Skill 目录，保留 scripts、references 和 agents 子目录。检查脚本要求 Python 3.11+，
 只使用标准库；无需安装 Python 包、配置 API 密钥或连接代码仓库。
 宿主负责为助手配置模型、对话和文件工具，并分配可写的会话工作目录。
