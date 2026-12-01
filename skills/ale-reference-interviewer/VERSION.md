@@ -1,6 +1,12 @@
 # 版本记录与回退约定
 
-当前版本：ver0.3-release01
+当前版本：ver0.3-release03
+
+## ver0.3-release03 | 2026-12-01
+
+新增本地 Workbench 导出脚本 export_workbench.py，输出 ale-authoring-result/v1 与内容版本。
+兼容经济价值旧字段及步骤数组；不依赖签名服务，保留网页回调脚本。
+脚本与格式由自动测试验证；Harness 中完整访谈和自主导出由使用者验收。
 
 ## ver0.3-release01 | 2026-11-27
 

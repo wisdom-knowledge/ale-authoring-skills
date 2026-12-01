@@ -4,8 +4,8 @@ ALE 辅助出题工具当前使用的独立 Skill 分发仓库。两个目录均
 
 | Skill | 当前版本 | 适用输入 |
 | --- | --- | --- |
-| [ale-task-interviewer](skills/ale-task-interviewer/SKILL.md) | `ver0.3-release01` | input 素材与一句话任务描述，从想法开始整理题目 |
-| [ale-reference-interviewer](skills/ale-reference-interviewer/SKILL.md) | `ver0.3-release01` | input 与 reference，任务描述可选，从已有作品反向出题 |
+| [ale-task-interviewer](skills/ale-task-interviewer/SKILL.md) | `ver0.3-release03` | input 素材与一句话任务描述，从想法开始整理题目 |
+| [ale-reference-interviewer](skills/ale-reference-interviewer/SKILL.md) | `ver0.3-release03` | input 与 reference，任务描述可选，从已有作品反向出题 |
 | [ale-rubric-builder](skills/ale-rubric-builder/SKILL.md) | `ver0.3-release02` | 题面、输入、参考作品与两模型产物，生成六字段 Rubric |
 
 两者主要交付 **prompt、经济价值、关键做题步骤**，由专家确认；不代替机审，不自动提交产线，也不保证审核通过。
@@ -25,6 +25,11 @@ git clone https://github.com/wisdom-knowledge/ale-authoring-skills.git
 然后分别安装 `skills/ale-task-interviewer` 或 `skills/ale-reference-interviewer`。
 
 ## 本次分发内容
+
+`ver0.3-release03` 增加本地 Harness 的 `export_workbench.py`，统一输出
+`ale-authoring-result/v1` 题面 JSON，支持内容版本和旧字段转换。
+阶段一可直接导入此无签名文件并补齐元数据、上传附件；导入后题面只读。
+网页的原有 `reply/draft` 回调及签名交接保持兼容，Rubric Skill 本次不改动。
 
 `ver0.3-release02` 修复 Rubric 本地草案导出：使用 `--draft` 保留结构校验并报告未完成的质量预检，
 自动创建输出目录，允许相同内容重复导出。阶段二可导入六字段数组或 `ale-rubric-result/v1` 文件；
