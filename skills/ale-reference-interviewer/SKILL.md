@@ -7,7 +7,32 @@ description: 从专家上传的input和reference出发，先探索文件和加�
 
 帮助专家把已有素材与作品整理成有真实专业工作量、边界明确、能够核验的任务。默认使用中文。专家可以只上传input和reference，也可以选填一句话任务描述；不要把填写任务描述变成开始条件。
 
-这是独立skill，不修改ale-task-interviewer、humanizer或机审流程，不依赖它们安装。当前版本：ver0.3-release01，版本及回退约定见[VERSION.md](VERSION.md)。规则随包自包含，不依赖本机项目路径或飞书凭据。
+这是独立skill，不修改ale-task-interviewer、humanizer或机审流程，不依赖它们安装。当前版本：ver0.3-release03，版本及回退约定见[VERSION.md](VERSION.md)。规则随包自包含，不依赖本机项目路径或飞书凭据。
+
+## 本地 Harness / Workbench JSON 交付
+
+用户要求导出或导入 ALE Workbench 时，使用本节。不要自行组织另一种 JSON 外壳。
+先将三字段草稿写入当前任务目录的 `draft.json`，再执行：
+
+```text
+python <skill-dir>/scripts/export_workbench.py draft.json exports/authoring-v1.json --version 1
+```
+
+交付生成的完整文件；纯文本通道原样输出文件内容，不加 Markdown 围栏。
+外壳固定为 `{"schema":"ale-authoring-result/v1","version":1,"draft":{...}}`。
+`version` 是本次内容版本，修改后导出用新文件名并递增；相同内容重复导出可复用原文件。
+
+`draft` 的三个必填字段是 `prompt`、`economicValue`、`steps`，均为非空字符串。
+脚本兼容旧 `economic_value` 和步骤数组，并统一转换。可包含 `title`、`software`（字符串数组）、
+`softwareVersion`、`system`、`domain`、`description`、`criteria`、空的 `rubrics`、
+`status` 和 `notes`（字符串数组）。不得输出签名、TOS 对象键或本地附件路径。
+优先带上已确认的软件、版本、系统、领域；没有依据时不编造，可以省略，由 Workbench 导入时补齐。
+附件由专家在 Workbench 阶段一上传，不将附件内容嵌入 JSON。
+待核验事项保留在 `notes`，不要混进题面。生成成功不代表材料已读或机审通过。
+
+当前阶段一接受此无签名格式；导入后的题面不可直接编辑，需修改后重新导入。
+不需要登录密钥或联网签名；不要因缺少签名服务阻止导出。
+只有网页宿主明确要求 `reply/draft` 回调时，才使用下一节的 `export_json.py`。
 
 ## 网页宿主 JSON 交付
 
