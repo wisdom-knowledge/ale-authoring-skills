@@ -1,6 +1,10 @@
 # 版本记录与回退约定
 
-当前版本：ver0.3-release03
+当前版本：ver0.4-release
+
+## ver0.4-release | 2026-12-03
+
+与其他两个 ALE Skill 统一发布版本号，沿用 ver0.3-release03 的访谈与导出规则。
 
 ## ver0.3-release03 | 2026-12-01
 

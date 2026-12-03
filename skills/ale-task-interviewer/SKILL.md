@@ -5,7 +5,7 @@ description: 通过读取附件和逐步访谈，帮助Pale ale领域专家把�
 
 # 专家出题访谈
 
-当前版本：ver0.3-release03。修改本skill前必须读取 [版本记录与回退约定](VERSION.md)，每次优化保存独立版本，不覆盖历史版本。
+当前版本：ver0.4-release。修改本skill前必须读取 [版本记录与回退约定](VERSION.md)，每次优化保存独立版本，不覆盖历史版本。
 
 ## 本地 Harness / Workbench JSON 交付
 
