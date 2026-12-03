@@ -1,6 +1,6 @@
 # ALE 出题辅助 Skills
 
-ALE 辅助出题工具当前使用的独立 Skill 分发仓库。两个目录均包含完整入口、引用规则和 Agent 元数据，可以分别安装。
+ALE 辅助出题工具当前使用的独立 Skill 分发仓库。三个目录均包含完整入口、引用规则和 Agent 元数据，可以分别安装。
 
 | Skill | 当前版本 | 适用输入 |
 | --- | --- | --- |
@@ -22,9 +22,11 @@ Codex 通常使用 `~/.codex/skills/`，设置 `CODEX_HOME` 时使用其 `skills
 git clone https://github.com/wisdom-knowledge/ale-authoring-skills.git
 ```
 
-然后分别安装 `skills/ale-task-interviewer` 或 `skills/ale-reference-interviewer`。
+然后按需安装 `skills/ale-task-interviewer`、`skills/ale-reference-interviewer` 或 `skills/ale-rubric-builder`。
 
 ## 本次分发内容
+
+`ver0.4-release` 仅更新 Rubric Skill：新增主动研判、固定方向7+3准入、金标双阶段检查和 Evaluator 交接。严格导出现在要求这些检查全部通过；旧版只有 review.json 的严格导出不再足够。Workbench 可编辑草案仍用 `--draft`，六字段及 `ale-rubric-result/v1` 外壳不变，无需修改阶段二导入格式。修复长 reply 追加草案提示后超限的问题；长度不足以容纳提示时，原文完整保留、草案诊断写入 stderr。另两个 Skill 保持原版本；安装包附 SHA256，宿主版本锁需独立升级。
 
 `ver0.3-release03` 增加本地 Harness 的 `export_workbench.py`，统一输出
 `ale-authoring-result/v1` 题面 JSON，支持内容版本和旧字段转换。

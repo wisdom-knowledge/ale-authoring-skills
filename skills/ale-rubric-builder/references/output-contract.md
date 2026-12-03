@@ -93,6 +93,8 @@ python <skill-dir>/scripts/export_json.py <work-dir>/rubric.draft.json <work-dir
 
 没有 review 时可省略 `--review`。结构有效的已有草案仍可导出，reply 标明草案状态，详细诊断在 stderr。题目不合格、证据缺口或金标冲突不得称为正式交付；不得为草案凑数。是否允许进入后续机审由宿主控制，不能把本地检查冒充宿主提交门槛。
 
+若自动添加草案提示会使 reply 超过 30000 字符，保留原始 reply 全文，将提示放到 stderr 的 draft_notice，并标记 draft_notice_location=stderr。助手仍须说明这是未验收草案，不截断原文，不因提示超长阻止合法草案导出。原始 reply 超过上限仍拒绝导出。
+
 严格导出去掉 `--draft`，提供 `--review`，同目录须有 `rubric-materials.json`、`eligibility.json`、`reference.json`、`handoff.json`。脚本重跑 V4 准入、金标和交接检查，仅当基础预检 PASS_DRAFT 且 READY_FOR_EVALUATOR 时输出；语义核对仍须由助手负责。`--draft` 不绕过严格模式，签名由宿主负责。保留原导出大小限制（≤100条，ID≤40字符、description≤2000字符、reply≤30000字符）；输出目录自动创建，相同内容幂等，不覆盖不同内容或内部记录。独立通道仍可交付原六字段数组。
 
 

@@ -4,6 +4,8 @@
 
 ## ver0.4-release | 2026-12-03
 
+发布前修复：自动草案提示超出 reply 的 30000 字符上限时保留原文，提示仅放入 stderr；不截断回复、不改变六字段和外壳。新增边界及重复导出测试。严格模式保留经确认的固定方向7+3、金标和交接检查。
+
 以 GitHub `main/skills/ale-rubric-builder` 的 `ver0.3-release02` 为宿主契约基线，迁移独立助手 V4 的主动研判、固定方向7+3、金标双阶段验收与 Evaluator 交接。保留六字段、原网页响应、`ale-rubric-result/v1` 及 `--draft` 草案通道。严格导出重跑 V4 校验。材料由 Workbench 提供，不迁移飞书取数，宿主签名、提交及版本锁不变。仅分发此 Skill 目录，不改动另外两个 Skill。测试见 TEST_REPORT.md。
 
 ## ver0.3-release02 | 2026-11-30
