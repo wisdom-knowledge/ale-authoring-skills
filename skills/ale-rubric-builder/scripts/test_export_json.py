@@ -8,6 +8,37 @@ from export_json import export, main
 
 
 class ExportTest(unittest.TestCase):
+    def test_draft_reply_limit_preserves_text_and_retry(self):
+        notice = '可编辑草案（ELIGIBILITY_BLOCKED；未通过生产验收）。\n'
+        rows = [{'id': 'r1', 'source': 'expert', 'label': 'deterministic',
+                 'description': 'Required sheet exists.', 'hard_gate': False, 'priority': 'critical'}]
+        for size in (30000 - len(notice), 30001 - len(notice), 30000):
+            with self.subTest(size=size), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / 'rubric.json'
+                output = Path(directory) / 'result.json'
+                source.write_text(json.dumps(rows), encoding='utf-8')
+                reply = 'a' * size
+                args = [str(source), str(output), '--reply', reply, '--draft']
+                with redirect_stderr(StringIO()) as stderr:
+                    main(args)
+                    before = output.read_bytes()
+                    main(args)
+                self.assertEqual(output.read_bytes(), before)
+                result = json.loads(before)
+                self.assertEqual(result['rubrics'], rows)
+                self.assertLessEqual(len(result['reply']), 30000)
+                diagnostics = json.loads(stderr.getvalue().splitlines()[0])
+                if size + len(notice) <= 30000:
+                    self.assertEqual(result['reply'], notice + reply)
+                    self.assertEqual(diagnostics['draft_notice_location'], 'reply')
+                else:
+                    self.assertEqual(result['reply'], reply)
+                    self.assertEqual(diagnostics['draft_notice_location'], 'stderr')
+                    self.assertIn('未通过生产验收', diagnostics['draft_notice'])
+                with redirect_stderr(StringIO()), self.assertRaises(ValueError):
+                    main([str(source), str(output), '--reply', 'a' * 30001, '--draft'])
+                self.assertEqual(output.read_bytes(), before)
+
     def test_draft_exports_without_review_and_retries_idempotently(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / 'rubric.json'

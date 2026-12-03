@@ -38,4 +38,13 @@ python -B -m unittest discover -s scripts -p "test_*.py"
 
 本次仅验证离线脚本、合成材料与声明式记录。未运行实际 Workbench 宿主、生产模型、真实 ALE 题包或下游 Evaluator；不能证明生成效果不退化或金标实际评分满分。材料角色、专家确认和语义证据仍由助手与专家核实。Workbench 原草案接口可导入结构有效的未验收草案，宿主是否拦截人工提交需由宿主代码及上线测试确认；本地严格导出不等同宿主端强制准入。
 
-本包为独立分发 ZIP，未修改 GitHub main、未创建 GitHub Release；发布时由维护者按仓库约定更新版本锁及归档 SHA256，另两个 Skill 不受影响。
+以上为原始 V4 适配测试记录；下列为发布前追加验收。
+
+## 发布前验收 | 2026-12-03
+
+- 已确认严格导出采用新增的7+3、金标和 Evaluator 交接门槛，保留 `--draft` 草案通道。
+- 修复自动草案提示挤占 reply 长度导致的失败：长度允许时附提示，超限时保留原 reply 全文、提示写入 stderr。
+- Rubric 全量 143 项：142 通过，1 项因 Windows 不允许创建测试符号链接跳过。另两个 Skill 的根目录导出回归 6 项全部通过。
+- 新增边界覆盖：提示刚好可容纳、追加后超过上限、原 reply 恰好30000字符、原 reply 超限拒绝、重复导出相同内容。
+- 普通草案和完整 V4 严格输出均通过 Workbench 实际 `rubricAgentResultSchema` / `rubricNativeSchema`，并成功转换为阶段二条目；真实模型生成质量和生产 Evaluator 执行不在本次验收范围内。
+- 安装包与发布提交对应，宿主版本锁及安装动作独立于 GitHub Release，不宣称现有会话自动升级。

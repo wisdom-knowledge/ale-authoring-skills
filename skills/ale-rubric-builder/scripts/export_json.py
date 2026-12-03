@@ -73,13 +73,20 @@ def main(argv=None):
             raise
         report = {'status': 'BLOCKED', 'error': str(error)}
     delivery = delivery_report(args.rubric, args.review)
+    diagnostics = {'mode': 'draft' if args.draft else 'checked', 'preflight': report, 'delivery': delivery}
+    if args.draft:
+        notice = f"可编辑草案（{delivery['status']}；未通过生产验收）。\n"
+        # Preserve the original reply when the notice would exceed the host limit.
+        if len(notice + args.reply) <= 30000:
+            value = export(rows, notice + args.reply)
+            diagnostics['draft_notice_location'] = 'reply'
+        else:
+            diagnostics['draft_notice_location'] = 'stderr'
+            diagnostics['draft_notice'] = notice.strip()
     # Diagnostics remain separate from the portable six-field result.
-    print(json.dumps({'mode': 'draft' if args.draft else 'checked', 'preflight': report, 'delivery': delivery}, ensure_ascii=False), file=sys.stderr)
+    print(json.dumps(diagnostics, ensure_ascii=False), file=sys.stderr)
     if not args.draft and (report['status'] != 'PASS_DRAFT' or delivery['status'] != 'READY_FOR_EVALUATOR'):
         raise ValueError('V4 strict export blocked: ' + delivery['status'] + '; preserve the draft and report the blocker')
-    if args.draft:
-        # Keep the envelope unchanged; make the non-final status visible even if the host hides stderr.
-        value = export(rows, f"可编辑草案（{delivery['status']}；未通过生产验收）。\n{args.reply}")
     if args.output.resolve() == args.rubric.resolve() or (args.review and args.output.resolve() == args.review.resolve()):
         raise ValueError('Output must not overwrite input or review')
     root = args.rubric.resolve().parent

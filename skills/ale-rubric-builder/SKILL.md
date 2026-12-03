@@ -13,7 +13,7 @@ description: "基于宿主提供的 Query、Input、Reference 和两份 rollout 
 ## 网页宿主输出
 
 网页宿主要求结构化响应时，续聊返回 `{"reply":"本轮回复"}`。Workbench 阶段二接受六字段数组或 `ale-rubric-result/v1`。
-向 Workbench 交付可编辑草案时，用 `scripts/export_json.py rubric.draft.json exports/response.json --draft --reply "Rubric 草案已整理，请确认。"`（有预检记录时加 `--review review.json`），原样返回生成文件，不加 Markdown 围栏；脚本会在 reply 中标明草案状态，详细诊断在 stderr。严格交付去掉 `--draft`，提供 `--review` 并通过 V4 全部验收。
+向 Workbench 交付可编辑草案时，用 `scripts/export_json.py rubric.draft.json exports/response.json --draft --reply "Rubric 草案已整理，请确认。"`（有预检记录时加 `--review review.json`），原样返回生成文件，不加 Markdown 围栏；脚本在长度允许时给 reply 添加草案提示，否则保留原文并将提示放入 stderr 的 draft_notice。必须读取诊断并向专家说明草案状态。严格交付去掉 `--draft`，提供 `--review` 并通过 V4 全部验收。
 网页宿主负责添加 `ale-handoff/v1`、项目/环境、UUID/talent_id、题面哈希、内容版本及 HMAC-SHA256 签名。不要读取密钥、自己生成签名、修改业务数据或将无签名草案称为已验证来源的签名交接包。草案及签名均不代表生产审核通过。
 
 ## 输入与边界
