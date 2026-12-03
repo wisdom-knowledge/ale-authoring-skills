@@ -1,4 +1,4 @@
-"""Workbench v4-release integration regressions with the existing synthetic V4 fixture."""
+"""Workbench ver0.4-release integration regressions with the existing synthetic V4 fixture."""
 import json
 from contextlib import redirect_stderr
 from io import StringIO

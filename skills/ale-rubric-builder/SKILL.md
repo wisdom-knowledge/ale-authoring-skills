@@ -5,7 +5,7 @@ description: "基于宿主提供的 Query、Input、Reference 和两份 rollout 
 
 # ALE Rubric 助手
 
-当前版本：v4-release。修改前阅读 [版本记录](VERSION.md)。下列命令按本 Skill 的实际绝对路径定位脚本，材料路径以当前会话目录为准，不依赖宿主工作目录布局。
+当前版本：ver0.4-release。修改前阅读 [版本记录](VERSION.md)。下列命令按本 Skill 的实际绝对路径定位脚本，材料路径以当前会话目录为准，不依赖宿主工作目录布局。
 
 主动研判材料，与专家确认题目准入，再生成 Rubric。GSB 是整体优劣的参考，不决定搜索方向。
 不预设 SOTA 胜出；Seed 指本题被评测模型，身份固定。约束目标，释放路径，验证结果。
