@@ -1,6 +1,10 @@
 # 版本记录
 
-当前版本：ver0.3-release02
+当前版本：v4-release
+
+## v4-release | 2026-12-03
+
+以 GitHub `main/skills/ale-rubric-builder` 的 `ver0.3-release02` 为宿主契约基线，迁移独立助手 V4 的主动研判、固定方向7+3、金标双阶段验收与 Evaluator 交接。保留六字段、原网页响应、`ale-rubric-result/v1` 及 `--draft` 草案通道。严格导出重跑 V4 校验。材料由 Workbench 提供，不迁移飞书取数，宿主签名、提交及版本锁不变。仅分发此 Skill 目录，不改动另外两个 Skill。测试见 TEST_REPORT.md。
 
 ## ver0.3-release02 | 2026-11-30
 

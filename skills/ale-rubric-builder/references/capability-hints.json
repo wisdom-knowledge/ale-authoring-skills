@@ -1,0 +1,12 @@
+{
+  "source": "write-evaluator-main(1).zip @ 8e87dc48f747e904caaece73d9489b279f88df8c",
+  "status": "documented_unverified",
+  "notice": "Documentation only; no actual evaluator repository or task tool package was supplied. Never use these hints as verified dependency evidence.",
+  "hints": [
+    {"domain":"file matching","locator":"skills/evaluator-authoring-rules/SKILL.md#交付有效性检查","capabilities":["parser.contract.pick / pick_all","existence and matching count"],"limits":"Matching count does not prove directory contents or actual format."},
+    {"domain":"PNG/JPEG","locator":"skills/evaluator-authoring-rules/SKILL.md#PNG/JPEG 用什么函数","capabilities":["tools.common.image.image.info()","image_validity.get()"],"limits":"Metadata does not prove decodability; JPEG recovery warnings unavailable in cited implementation."},
+    {"domain":"PSD/PSB","locator":"skills/evaluator-authoring-rules/SKILL.md#PSD 用什么函数","capabilities":["tools.PS.psd_header","photoshop_open","photoshop.info/layers/texts","layer_properties","effect_instances"],"limits":"Actual task copy may lack methods; settings do not prove visible output; native-open success does not imply editability."},
+    {"domain":"CAD","locator":"case/1020-885-representation.md","capabilities":["expand() for block references (case-specific documented use)"],"limits":"Check actual software package; normalize legal representations and isolate evidence errors."},
+    {"domain":"render/Judge/Agent","locator":"skills/evaluator-framework/SKILL.md","capabilities":["tools/common render, Judge, Agent"],"limits":"Actual APIs and model dependencies require task-level inspection; model participation counts full rubric weight in this assistant."}
+  ]
+}

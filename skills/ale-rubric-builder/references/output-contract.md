@@ -2,7 +2,7 @@
 
 ## 正式 JSON
 
-最终输出一个 JSON 数组，每项恰好包含下面六个字段。评分器以此读取独立标准、
+仅7+3准入、金标候选与最终项验收及新版交接检查通过后，最终输出一个 JSON 数组，每项恰好包含下面六个字段。评分器以此读取独立标准、
 优先级和硬门槛；检查路径与来源引文存放在内部预检记录中。
 
 | 字段 | 规则 |
@@ -35,7 +35,7 @@
 
 ## 内部预检记录
 
-在会话工作目录保存 `review.json`，由助手维护，不要求专家填写，也不是第二份最终交付。
+在会话工作目录保存 `review.json`（哈希针对当前 rubric.draft.json 或正式 rubric.json），由助手维护，不要求专家填写，也不是第二份最终交付。
 顶层恰好三项：`rubric_sha256`、`basis`、`methods`，后两者逐一覆盖所有正式 ID。
 
 ```json
@@ -81,30 +81,23 @@ code、judge、agent、mixed 或 unknown；含义见 [判据收敛](judging.md)�
 
 ## 部署与调用
 
-### Workbench 草案导出
+### Workbench 草案与严格导出
 
-`rubric.json` 是六字段条目数组；`ale-rubric-result/v1` 是其带版本的传输外壳。
-ALE 2.0 Workbench 阶段二接受两种格式作为可编辑的外部草案。
-原有 `ale-handoff/v1` 则是网页宿主签名的交接包，两者不能混用。
-本地 Agent 不需要签名密钥；不得伪造 signature 或把外部草案描述为已签名。
+`rubric.json` 为六字段数组；`ale-rubric-result/v1` 为其带版本的传输外壳，字段恰为 schema、reply、rubrics。Workbench 阶段二接受这两种格式作为外部可编辑草案；`ale-handoff/v1` 是网页宿主签名交接包，不可混用。宿主签名及草案编辑、评分、提交和机审流程保持原契约，Skill 不含密钥，不自动提交。
 
-完成条目整理后执行：
+已有草案按原协议执行：
 
 ```text
-python <skill-dir>/scripts/export_json.py <work-dir>/rubric.json <work-dir>/exports/rubric-v1.json --reply "已整理 Rubric 草案" --draft --review <work-dir>/review.json
+python <skill-dir>/scripts/export_json.py <work-dir>/rubric.draft.json <work-dir>/exports/rubric-v1.json --reply "已整理 Rubric 草案" --draft --review <work-dir>/review.json
 ```
 
-没有 review.json 时可省略 `--review`。脚本仍严格校验每个条目的六字段、编号唯一性、
-类型和大小；预检的 BLOCKED/FAIL 会输出到标准错误，必须向专家如实说明，不能编造依据以绕过。
-`--draft` 只允许把结构有效的草案交给阶段二继续编辑，不代表质量、判法或预算已经通过。
-Workbench 不自动提交草案，仍由专家编辑、评分并提交后运行机审。
-不带 `--draft` 时保留严格模式，只有 PASS_DRAFT 才允许导出。
+没有 review 时可省略 `--review`。结构有效的已有草案仍可导出，reply 标明草案状态，详细诊断在 stderr。题目不合格、证据缺口或金标冲突不得称为正式交付；不得为草案凑数。是否允许进入后续机审由宿主控制，不能把本地检查冒充宿主提交门槛。
 
-输出目录会自动创建。相同文件重复导出幂等成功；若已存在文件内容不同，请使用新版本文件名，
-不会覆盖旧导出、rubric.json 或 review.json。导出给专家的是完整文件内容，不含 Markdown 围栏。
+严格导出去掉 `--draft`，提供 `--review`，同目录须有 `rubric-materials.json`、`eligibility.json`、`reference.json`、`handoff.json`。脚本重跑 V4 准入、金标和交接检查，仅当基础预检 PASS_DRAFT 且 READY_FOR_EVALUATOR 时输出；语义核对仍须由助手负责。`--draft` 不绕过严格模式，签名由宿主负责。保留原导出大小限制（≤100条，ID≤40字符、description≤2000字符、reply≤30000字符）；输出目录自动创建，相同内容幂等，不覆盖不同内容或内部记录。独立通道仍可交付原六字段数组。
+
 
 完整部署本 Skill 目录，保留 scripts、references 和 agents 子目录。检查脚本要求 Python 3.11+，
-只使用标准库；无需安装 Python 包、配置 API 密钥或连接代码仓库。
+只使用标准库；这些离线检查无需安装 Python 包、配置 API 密钥或连接代码仓库。
 宿主负责为助手配置模型、对话和文件工具，并分配可写的会话工作目录。
 
 下例 `<skill-dir>` 表示部署后的 Skill 绝对路径，`<work-dir>` 表示会话工作目录；
@@ -113,6 +106,14 @@ Workbench 不自动提交草案，仍由专家编辑、评分并提交后运行�
 ```text
 python <skill-dir>/scripts/check_rubric.py <work-dir>/rubric.json --review <work-dir>/review.json
 ```
+
+上述旧命令仅用于独立草案诊断，不是准入或正式交付门槛。V2 合并命令保留作兼容诊断，不是 V4 正式交付门槛：
+
+```text
+python <skill-dir>/scripts/check_eligibility.py <work-dir>/eligibility.json --rubric <work-dir>/rubric.json --review <work-dir>/review.json
+```
+
+V4 正式交付必须完成 [金标验收](reference-check.md)，并按 [Evaluator 交接](evaluator-handoff.md) 执行 `check_handoff.py`；业务通过但金标或工程阻塞可保留明确标注的草案和内部交接，不投产。旧命令 `PASS_PREFLIGHT` 仅表示两项声明检查均通过；仍需核对语义覆盖，不代表金标满分或真实评分器已执行。`eligibility.json` 是私有内部记录，不改变六字段接口。
 
 脚本从自身目录加载随包的 `judge_weight_check.py`，只读输入并向标准输出打印 JSON，不联网。
 返回码 0 / PASS_DRAFT 表示声明范围内的预检通过，1 / FAIL 表示格式、引文或预算失败，

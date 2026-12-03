@@ -1,4 +1,4 @@
 interface:
-  display_name: "ALE Rubric 访谈助手"
-  short_description: "访谈专家核对双模型差异与题面边界，生成可转Evaluator的Rubric"
-  default_prompt: "使用 $ale-rubric-builder，根据 Query、Input、Reference 和两份 rollout 与我逐轮讨论，核对要求来源并生成完整 Rubric JSON。"
+  display_name: "ALE Rubric 准入与研判助手"
+  short_description: "主动研判固定方向7+3准入、金标一致性，生成可转Evaluator的Rubric"
+  default_prompt: "使用 $ale-rubric-builder，根据 Query、Input、Reference 和两份 rollout 主动发现差异，与我确认7+3准入，核对金标后生成完整 Rubric JSON。"
