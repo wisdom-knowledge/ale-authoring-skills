@@ -1,4 +1,4 @@
 interface:
-  display_name: "ALE 从作品访谈出题"
-  short_description: "先读输入素材与参考作品，通过必要访谈形成完整题目，质量优先、不限轮数"
-  default_prompt: "使用 $ale-reference-interviewer，先查看我上传的input和reference，再通过必要访谈帮我整理一道符合生产要求的题目；质量优先，不限制轮数，避免无效提问；一句话任务描述由我选填。"
+  display_name: "ALE 出题助手（本地版）"
+  short_description: "帮助专家把真实需求与作品整理成好题，边访谈边修订，补清评判边界并核对金标"
+  default_prompt: "使用 $ale-reference-interviewer，从我提供的需求、input 和 reference 出发，帮我梳理专业信息并边聊边完善题面、经济价值与关键步骤；发现问题请给具体改法，必要的业务取舍由我确认。"
