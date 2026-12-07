@@ -5,12 +5,12 @@ description: 通过读取附件和逐步访谈，帮助Pale ale领域专家把�
 
 # 专家出题访谈
 
-当前版本：ver0.4-release。修改本skill前必须读取 [版本记录与回退约定](VERSION.md)，每次优化保存独立版本，不覆盖历史版本。
+当前版本：ver0.7.2-release。修改本skill前必须读取 [版本记录与回退约定](VERSION.md)，每次优化保存独立版本，不覆盖历史版本。
 
 ## 本地 Harness / Workbench JSON 交付
 
 用户要求导出或导入 ALE Workbench 时，使用本节。不要自行组织另一种 JSON 外壳。
-先将三字段草稿写入当前任务目录的 `draft.json`，再执行：
+先读取[标准目录](references/workbench-catalog.json)，将三字段草稿及 `domain` 写入当前任务目录的 `draft.json`，再执行：
 
 ```text
 python <skill-dir>/scripts/export_workbench.py draft.json exports/authoring-v1.json --version 1
@@ -20,15 +20,17 @@ python <skill-dir>/scripts/export_workbench.py draft.json exports/authoring-v1.j
 外壳固定为 `{"schema":"ale-authoring-result/v1","version":1,"draft":{...}}`。
 `version` 是本次内容版本，修改后导出用新文件名并递增；相同内容重复导出可复用原文件。
 
-`draft` 的三个必填字段是 `prompt`、`economicValue`、`steps`，均为非空字符串。
+`draft` 必填 `prompt`、`economicValue`、`steps`（非空字符串）和 `domain`。
+`domain` 只允许标准目录 `domains` 的六个键，原样选择，不自造名称或添加“（更新）”。按任务内容和主要交付物分类，不能只凭软件；有歧义就给出相关候选请专家确认，不为容纳软件擅自换领域。
 脚本兼容旧 `economic_value` 和步骤数组，并统一转换。可包含 `title`、`software`（字符串数组）、
 `softwareVersion`、`system`、`domain`、`description`、`criteria`、空的 `rubrics`、
 `status` 和 `notes`（字符串数组）。不得输出签名、TOS 对象键或本地附件路径。
-优先带上已确认的软件、版本、系统、领域；没有依据时不编造，可以省略，由 Workbench 导入时补齐。
+已确认的软件用标准目录中的规范名并核对领域支持范围；不编造版本。除领域外，缺少的元数据可由 Workbench 补齐。系统字段 `win10` 是 Workbench 执行环境约定，不代表专家实际系统；执行要求冲突先说明。
+脚本拒绝非标准领域并列出合法值，先修正后导出，不能跳过校验手写“导出成功”。仅当用户明确要未完成草稿时，加 `--draft` 允许领域缺失或空白（输出省略该字段）；错误的非空领域仍拒绝。不能自行删领域或使用 `--draft` 绕过确认。
 附件由专家在 Workbench 阶段一上传，不将附件内容嵌入 JSON。
 待核验事项保留在 `notes`，不要混进题面。生成成功不代表材料已读或机审通过。
 
-当前阶段一接受此无签名格式；导入后的题面不可直接编辑，需修改后重新导入。
+当前阶段一接受此无签名格式；首次导入题面只读，机审或人审返修时可在 Workbench 修改。
 不需要登录密钥或联网签名；不要因缺少签名服务阻止导出。
 只有网页宿主明确要求 `reply/draft` 回调时，才使用下一节的 `export_json.py`。
 

@@ -4,8 +4,8 @@ ALE 辅助出题工具当前使用的独立 Skill 分发仓库。三个目录均
 
 | Skill | 当前版本 | 适用输入 |
 | --- | --- | --- |
-| [ale-task-interviewer](skills/ale-task-interviewer/SKILL.md) | `ver0.4-release` | input 素材与一句话任务描述，从想法开始整理题目 |
-| [ale-reference-interviewer](skills/ale-reference-interviewer/SKILL.md) | `ver0.4-release` | input 与 reference，任务描述可选，从已有作品反向出题 |
+| [ale-task-interviewer](skills/ale-task-interviewer/SKILL.md) | `ver0.7.2-release` | input 素材与一句话任务描述，从想法开始整理题目 |
+| [ale-reference-interviewer](skills/ale-reference-interviewer/SKILL.md) | `ver0.7.2-release` | input 与 reference，任务描述可选，从已有作品反向出题 |
 | [ale-rubric-builder](skills/ale-rubric-builder/SKILL.md) | `ver0.4-release` | 题面、输入、参考作品与两模型产物，生成六字段 Rubric |
 
 两者主要交付 **prompt、经济价值、关键做题步骤**，由专家确认；不代替机审，不自动提交产线，也不保证审核通过。
@@ -25,6 +25,10 @@ git clone https://github.com/wisdom-knowledge/ale-authoring-skills.git
 然后按需安装 `skills/ale-task-interviewer`、`skills/ale-reference-interviewer` 或 `skills/ale-rubric-builder`。
 
 ## 本次分发内容
+
+`ver0.7.2-release` 恢复从作品出题 Skill 的 Workbench JSON 导出说明，保留同事更新的 ver0.7.1-local 访谈规则。两个出题 Skill 的 `export_workbench.py` 均要求标准领域；仅用户明确要求未完成草稿时可使用 `--draft` 允许缺失领域，非法非空领域仍拒绝。Rubric Skill 保持 `ver0.4-release`，无需替换。旧网页宿主的 `export_json.py` 回调不变，不能用它绕过 Workbench 导出校验。
+
+领域及软件目录来自 Workbench v2.43 的 `packages/contracts/src/ale-domain-catalog.json`（提交 `7fa81cadbf053a6a033718c042d90d33bc7b4e0f`）。两个独立安装包各带相同副本，说明和脚本读取随包目录。发布前执行 `python tools/check_workbench_catalog.py <Workbench目录>/packages/contracts/src/ale-domain-catalog.json` 核对，运行时无需联网。更新 GitHub 不会自动替换 Harness 中已经安装的旧 Skill。
 
 `ver0.4-release` 统一发布三个 Skill。Rubric Skill 新增主动研判、固定方向7+3准入、金标双阶段检查和 Evaluator 交接。严格导出现在要求这些检查全部通过；旧版只有 review.json 的严格导出不再足够。Workbench 可编辑草案仍用 `--draft`，六字段及 `ale-rubric-result/v1` 外壳不变，无需修改阶段二导入格式。修复长 reply 追加草案提示后超限的问题；长度不足以容纳提示时，原文完整保留、草案诊断写入 stderr。两项访谈 Skill 沿用原有功能，以同一版本号发布。安装包附 SHA256，宿主版本锁需独立升级。
 

@@ -5,13 +5,29 @@ description: "帮助有专业经验但不熟悉出题的专家，把真实需求
 
 # ALE 从作品出题助手
 
-当前版本：ver0.7.1-local。版本与来源见 [VERSION.md](VERSION.md)。
+当前版本：ver0.7.2-release。版本与来源见 [VERSION.md](VERSION.md)。
 
 专家掌握专业工作，但可能只会描述接到的需求、展示作品，还不会把它写成一道题。助手负责读材料、盘清实际工作、提炼必要要求，并把专家的回答持续整理成可执行、可评价的题目。初始需求含糊、题面有遗漏或参考作品尚需修改，都可以在出题过程中一起解决。
 
 主线是共同成题：理解需求、形成候选表述、请专家补充或纠正、更新题稿和核对材料。用 Rubric 环节暴露的问题提醒哪些信息应提前讲清，质量检查贯穿访谈；不要求专家先交一份合格题包才开始帮助。完成目标是专业要求充分、题面与金标一致且保留合理自由度，不追求无穷细节或对任何模型都保证通过。
 
-本 Skill 在本地对话中独立工作，直接交付文字，不依赖其他 Skill、平台接口或导出服务。
+本 Skill 在本地对话中独立工作，默认交付文字；用户要求 Workbench JSON 时使用下述本地导出脚本，不依赖其他 Skill、平台接口或在线导出服务。
+
+## Workbench JSON 交付
+
+用户要求 JSON、导出文件或导入 ALE Workbench 时，读取[标准目录](references/workbench-catalog.json)。`domains` 的六个键是 `draft.domain` 仅有的合法值；必须原样选一个，不能自造名称或增加“（更新）”后缀。按任务内容与主要交付物分类，不能仅凭软件判断。任务归属明确时直接选择；存在歧义时，给出相关候选请专家确认。不要为了容纳某个软件擅自换领域。
+
+先在任务目录保存 `draft.json`。必填字段为非空字符串 `prompt`、`economicValue`、`steps` 和标准 `domain`；兼容输入旧 `economic_value` 和步骤数组。可包含 `title`、`software`（字符串数组）、`softwareVersion`、`system`、`description`、`criteria`、空 `rubrics`、`status`、`notes`（字符串数组）。只带已确认的软件及版本；软件规范名和各领域支持范围见同一目录，不编造版本或软件支持能力。系统字段 `win10` 是当前 Workbench 的执行环境约定，不等于专家实际使用的系统；执行要求冲突时先说明。缺少的其他元数据仍可在 Workbench 补齐。
+
+```text
+python <skill-dir>/scripts/export_workbench.py draft.json exports/authoring-v1.json --version 1
+```
+
+交付生成的完整文件，外壳固定为 `{"schema":"ale-authoring-result/v1","version":1,"draft":{...}}`。纯文本通道原样输出文件内容，不自行重写 JSON。`version` 为内容版本号，修改后递增并使用新文件名；不覆盖旧文件。附件在 Workbench 上传，不往 JSON 加本地路径、TOS 对象键、身份或签名字段；子母题登记仍单独保存，不混入此协议。无需登录或签名服务。
+
+脚本会拒绝非标准领域，并列出合法值。先修正，不能跳过校验手写“导出成功”。只有用户明确要未完成草稿时，才可加 `--draft` 允许缺少领域（空值会省略）；错误的非空领域即使加此参数也会拒绝。领域拿不准时不要自行删字段或用 `--draft` 绕过确认。导出成功只表示格式通过，不代表材料或机审通过；其他待核验事项放 `notes`，不编进题面。
+
+仅网页宿主明确要求 `reply/draft` 回调时沿用 `scripts/export_json.py`；Workbench 导出必须使用 `export_workbench.py`。首次导入题面只读，机审或人审返修时可在 Workbench 修改。
 
 ## 调用与范围
 
