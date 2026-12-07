@@ -1,0 +1,18 @@
+{
+  "version": "2026-12-01",
+  "domains": {
+    "平面/视觉设计": ["Ps", "Ai", "Id", "Ae", "Pr", "Lr", "Acrobat pdf"],
+    "3D美术/游戏": ["Maya", "3ds max", "Blender", "Ae", "ComfyUI", "Pr", "Ai", "Ps", "Rhino", "Acrobat pdf", "Grasshopper", "C4D", "Vray"],
+    "电气工程": ["Kicad", "嘉立创eda", "Acrobat pdf", "Autocad", "Blender", "Siemens NX"],
+    "传统机械&FEA": ["Solidworks", "Kicad", "Moldex", "Siemens NX", "Rhino", "Abaqus", "COMSOL", "Acrobat pdf", "Grasshopper", "Autocad", "Creo", "MATLAB"],
+    "建筑/土木": ["Revit", "SketchUp", "Grasshopper", "Rhino", "Autocad", "3ds max", "ArcGIS", "Ps"],
+    "全栈工业产品设计": ["Ps", "Ai", "Id", "Ae", "Pr", "Lr", "Acrobat pdf", "Rhino", "Grasshopper", "Autocad", "Solidworks", "Blender", "Kicad", "Inkscape", "Freecad", "Moldex", "嘉立创eda", "C4D", "Vray", "Media Encoder", "Siemens NX", "SketchUp", "3ds max", "Revit", "Maya", "MATLAB", "Origin", "COMSOL", "stata", "ArcGIS", "Abaqus", "ComfyUI", "vscode", "Python", "Bambu Studio"]
+  },
+  "softwareAliases": {
+    "UG/NX": "Siemens NX", "Siemens NX（UG）": "Siemens NX", "Cinema 4D": "C4D",
+    "3dsmax": "3ds max", "3ds Max": "3ds max", "Grashopper": "Grasshopper",
+    "AutoCAD": "Autocad", "SolidWorks": "Solidworks", "KiCad": "Kicad", "FreeCAD": "Freecad",
+    "Illustrator": "Ai", "Premiere Pro": "Pr", "【暂停收集】嘉立创eda": "嘉立创eda",
+    "Photoshop": "Ps", "Adobe Photoshop": "Ps", "Adobe Illustrator": "Ai"
+  }
+}
